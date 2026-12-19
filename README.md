@@ -1,54 +1,37 @@
-# Resonanza — Landing Page "En Construcción"
+# Resonanza · Convocatoria al directorio
 
-Página estática de próximo lanzamiento para **Resonanza**, desplegada en [resonanza.com](https://resonanza.com).
+Landing estática de [Resonanza](https://resonanza.com/) basada en el storyboard V2. Los anuncios generales pueden apuntar al selector. Los anuncios dirigidos a una profesión pueden abrir su recorrido directamente.
 
----
+| Ruta | Archivo | Contenido |
+| --- | --- | --- |
+| `/` | `index.html` | Selección de perfil |
+| `/lauderos/` | `lauderos/index.html` | Taller, búsqueda del laudero e invitación |
+| `/maestros/` | `maestros/index.html` | Clase, enseñanza, testimonio de Roberto Rubio e invitación |
 
-## Vista general
+## Enlaces de postulación
 
-Diseño split-screen elegante y oscuro:
+Cada recorrido incluye un enlace al principio y otro al final. Los dos llevan a la misma página externa para el perfil elegido.
 
-- **Izquierda** — Imagen del violín con overlay metálico
-- **Derecha** — Logo, animación generativa, textos en plata y formulario de lista de espera
+| Perfil | Destino |
+| --- | --- |
+| Laudero | `https://resonanza-app.vercel.app/directorio/postular?type=laudero` |
+| Maestro | `https://resonanza-app.vercel.app/directorio/postular?type=maestro` |
 
----
+La aplicación de destino debe leer el parámetro opcional `type` para preseleccionar el perfil. Mientras no lo haga, mostrará su selector habitual. Si se asignan otras URLs, actualiza ambos enlaces de clase `apply` en el HTML del perfil correspondiente.
 
-## Stack
+La landing no captura datos. La postulación, la ayuda de Nico y la confirmación corresponden a la aplicación de destino.
 
-| Elemento | Tecnología |
-|----------|-----------|
-| Estructura | HTML5 (un solo archivo autocontenido) |
-| Estilos | CSS3 embebido — paleta exclusiva en plata metálica |
-| Animación | [p5.js 1.9.4](https://p5js.org/) — noise-based generative art |
-| Formulario | [Formspree](https://formspree.io/) — AJAX sin recarga |
-| Tipografía | [Inter](https://fonts.google.com/specimen/Inter) — Google Fonts |
-| Deploy | [Vercel](https://vercel.com/) |
+## Prueba local
 
----
+Desde la raíz del repositorio, ejecuta `python3 -m http.server 8080` y abre [localhost:8080](http://localhost:8080/).
 
-## Características
+1. Elige un perfil y recorre las escenas con las flechas o mediante desplazamiento.
+2. Comprueba los enlaces de postulación del inicio y el cierre, sin enviar datos.
+3. Vuelve con «Cambiar perfil» y repite el recorrido para la otra profesión.
+4. Abre las dos rutas directamente y recarga la página en vista móvil y de escritorio.
 
-- **Animación generativa** — 3 capas de líneas con ruido Perlin en paleta plateada (`#8A8A8A`, `#C0C0C0`, `#E8E8E8`) con `blendMode(ADD)` para efecto de brillo metálico
-- **Glassmorphism** — Tarjeta de formulario con `backdrop-filter: blur` y borde plateado sutil
-- **Formulario de waitlist** — Campos: nombre, correo y "¿Tocas el violín?". Envío AJAX a Formspree
-- **Responsive** — Adaptado a mobile (375px) y desktop (1440px)
-- **Optimizado** — Animación se pausa automáticamente cuando la pestaña no está activa
+## Presentación
 
----
+El sitio utiliza HTML y CSS sin compilación ni JavaScript. Vercel sirve cada directorio con su propio `index.html` y barra final. Los estilos están en `assets/directorio.css`, las fotos en `assets/images/` y las tipografías locales con sus licencias en `assets/fonts/`.
 
-## Archivos
-
-```
-├── index.html              # Página completa (HTML + CSS + JS embebidos)
-├── vercel.json             # Configuración de deploy estático
-├── logo Resonanza 500x500 T.png
-└── Fondo Resonanza.jpg
-```
-
----
-
-## Deploy
-
-El sitio se despliega automáticamente en Vercel desde este repositorio.
-
-**URL de producción:** [https://resonanza.com](https://resonanza.com)
+Las transiciones se activan en navegadores compatibles con animación vinculada al desplazamiento. Con la preferencia de movimiento reducido se conserva el contenido estático.
