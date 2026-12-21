@@ -3,6 +3,12 @@
   "outputDirectory": ".",
   "framework": null,
   "rewrites": [
+    { "source": "/convocatoria", "destination": "https://resonanza-app.vercel.app/convocatoria" },
+    { "source": "/convocatoria/:path*", "destination": "https://resonanza-app.vercel.app/convocatoria/:path*" },
+    { "source": "/api/directory/postular", "destination": "https://resonanza-app.vercel.app/api/directory/postular" },
+    { "source": "/_next/:path*", "destination": "https://resonanza-app.vercel.app/_next/:path*" },
+    { "source": "/home/alma/:path*", "destination": "https://resonanza-app.vercel.app/home/alma/:path*" },
+    { "source": "/resonanza-logo.png", "destination": "https://resonanza-app.vercel.app/resonanza-logo.png" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
